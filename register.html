@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <title>Register</title>
+
+    <style>
+        body {
+            background: #f5f7fa;
+            font-family: 'Poppins', sans-serif;
+            padding: 50px;
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: auto;
+            padding: 40px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-title {
+            text-align: center;
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .input-group-custom {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group-custom i {
+            position: absolute;
+            top: 40%;
+            left: 14px;
+            transform: translateY(-50%);
+            color: #555;
+            font-size: 16px;
+        }
+
+        .input-group-custom input,
+        .input-group-custom select {
+            width: 100%;
+            padding: 12px 16px 12px 45px;
+            font-size: 15px;
+            border-radius: 10px;
+            border: 2px solid #dcdfe3;
+            background: #fff;
+            transition: 0.3s ease;
+        }
+
+        .input-group-custom input:focus,
+        .input-group-custom select:focus {
+            outline: none;
+        }
+
+        .input-group-custom small {
+            color: red;
+            font-size: 12px;
+        }
+
+        .error input{
+            border-color: red;
+        }
+
+        .success input{
+            border-color: rgba(10, 168, 31, 0.813);
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .terms-section {
+            margin-top: 15px;
+            margin-bottom: 25px;
+        }
+
+        .terms-section span,
+        .terms-section a {
+            font-size: 15px;
+        }
+
+        #btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            background: #4b7bec;
+            color: white;
+            font-size: 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        #btn:hover {
+            background: #3867d6;
+            cursor: pointer;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 15px;
+        }
+
+        .login-link a {
+            color: #3867d6;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <form class="form-container" id="signup" autocomplete="off" action="./index.html">
+        <h2 class="form-title">Register</h2>
+
+        <div class="two-column">
+
+            <div class="input-group-custom">
+                <i class="fas fa-user"></i>
+                <input type="text" id="first-name" placeholder="First Name">
+                <small></small>
+            </div>
+
+            <div class="input-group-custom">
+                <i class="fas fa-user"></i>
+                <input type="text" id="last-name" placeholder="Last Name">
+                <small></small>
+            </div>
+
+            <div class="input-group-custom">
+                <i class="fas fa-phone"></i>
+                <input type="tel" id="phone" placeholder="Phone Number" maxlength="10">
+                <small></small>
+            </div>
+
+            <div class="input-group-custom">
+                <i class="fas fa-envelope"></i>
+                <input type="text" id="email" placeholder="Email Address">
+                <small></small>
+            </div>
+
+            <div class="input-group-custom">
+                <span style="font-size: 13px; color:#666;">DOB</span>
+                <input type="date" id="date">
+                <small></small>
+            </div>
+
+            <div class="input-group-custom">
+                <i class="far fa-building"></i>
+                <input type="text" id="address1" placeholder="Street Address line 1">
+                <small></small>
+            </div>
+
+            <div class="input-group-custom">
+                <i class="fas fa-globe"></i>
+                <select id="country" onchange="loadStates()">
+                    <option disabled selected>Select Country</option>
+                </select>
+                <small></small>
+            </div>
+
+            <div class="input-group-custom">
+                <i class="fas fa-map-signs"></i>
+                <select id="state">
+                    <option disabled selected>Select State</option>
+                </select>
+                <small></small>
+            </div>
+
+            <div class="input-group-custom">
+                <i class="fas fa-map-marker-alt"></i>
+                <input type="text" id="city" placeholder="City">
+                <small></small>
+            </div>
+
+            <div class="input-group-custom">
+                <i class="fas fa-certificate"></i>
+                <input type="text" id="pin-code" placeholder="Pin Code">
+                <small></small>
+            </div>
+
+            <div class="input-group-custom">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" placeholder="Password">
+                <small></small>
+            </div>
+
+            <div class="input-group-custom">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="confirm-password" placeholder="Confirm Password">
+                <small></small>
+            </div>
+
+        </div>
+
+        <div class="terms-section">
+            <input type="checkbox" id="agree">
+            <span>I agree to the</span>
+            <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms & Conditions</a>
+        </div>
+
+        <button type="submit" id="btn">Register</button>
+
+        <p class="login-link">Already registered? <a href="./login.html">Login</a></p>
+    </form>
+
+    <script src="validation.js" defer></script>
+</body>
+</html>
